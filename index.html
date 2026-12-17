@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="kk">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ИЭЖ тесті</title>
+<style>
+body{margin:0;background:#eef2f7;font-family:Arial;color:#172033}
+main{max-width:620px;margin:25px auto;background:white;padding:22px;border-radius:18px;box-shadow:0 3px 15px #bbb}
+h1{font-size:23px}h2{font-size:20px}
+button{width:100%;padding:14px;margin:8px 0;border:0;border-radius:10px;background:#1769aa;color:white;font-size:16px}
+button:disabled{opacity:.65}.ok{color:#16803c}.bad{color:#c62828}
+#next{display:none;background:#263238}
+</style>
+</head>
+<body>
+<main>
+<h1>Интеллектуалды электрондық жүйелер</h1>
+<p id="info"></p><h2 id="q"></h2><div id="a"></div>
+<p id="msg"></p><button id="next">Келесі</button>
+</main>
+<script src="questions.js"></script>
+<script>
+let list=(typeof questions!=="undefined")?questions:[],i=0,total=0,locked=false;
+const info=document.querySelector("#info"),q=document.querySelector("#q"),a=document.querySelector("#a"),msg=document.querySelector("#msg"),next=document.querySelector("#next");
+function show(){
+ locked=false;msg.textContent="";next.style.display="none";
+ if(i>=list.length){q.textContent="Тест аяқталды";a.innerHTML="";info.textContent="Нәтиже: "+total+" ұпай";return}
+ let x=list[i];info.textContent=(i+1)+" / "+list.length+" | "+x[3]+" балл";q.textContent=x[0];a.innerHTML="";
+ x[1].forEach((v,n)=>{let b=document.createElement("button");b.textContent=String.fromCharCode(65+n)+") "+v;b.onclick=()=>check(n,b);a.appendChild(b)})
+}
+function check(n,b){
+ if(locked)return;locked=true;let x=list[i];
+ document.querySelectorAll("#a button").forEach(z=>z.disabled=true);
+ if(n===x[2]){total+=x[3];msg.textContent="✅ Дұрыс!";msg.className="ok"}
+ else{msg.textContent="❌ Қате. Дұрыс жауап: "+String.fromCharCode(65+x[2]);msg.className="bad"}
+ next.style.display="block";
+}
+next.onclick=()=>{i++;show()};show();
+</script>
+</body>
+</html>
